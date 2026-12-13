@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Namangan Taxi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<div id="setup" class="overlay" hidden>
+  <div class="card">
+    <div class="logo">N</div>
+    <h2>Namangan Taxi</h2>
+    <p id="setup-msg">Xarita ishlashi uchun Yandex API kaliti kerak. <code>app/src/main/assets/config.js</code> faylidagi <b>YANDEX_API_KEY</b> ga kalitingizni yozing va ilovani qayta yig'ing.</p>
+  </div>
+</div>
+
+<div id="login" class="overlay" hidden>
+  <form class="card" id="loginForm" autocomplete="off">
+    <div class="logo">N</div>
+    <h2>Namangan Taxi</h2>
+    <p class="muted">Boshlash uchun o'zingiz haqingizda ma'lumot kiriting</p>
+    <input id="nameInput" placeholder="Ismingiz" maxlength="30" required>
+    <input id="phoneInput" placeholder="+998 90 123 45 67" inputmode="tel" maxlength="20" required>
+    <button class="btn primary" type="submit">Davom etish</button>
+  </form>
+</div>
+
+<header id="topbar">
+  <div class="brand"><span class="logo sm">N</span><b>Namangan Taxi</b></div>
+  <span id="hello"></span>
+</header>
+
+<main id="sheet">
+  <!-- BUYURTMA -->
+  <section id="view-order" class="view">
+    <div class="field"><i class="dot green"></i>
+      <input id="fromInput" placeholder="Qayerdan" autocomplete="off">
+      <button id="locBtn" class="icon-btn" title="Mening joylashuvim">&#9678;</button>
+    </div>
+    <div class="field"><i class="dot red"></i>
+      <input id="toInput" placeholder="Qayerga? (yozing yoki xaritadan tanlang)" autocomplete="off">
+    </div>
+    <div id="routeInfo" class="muted small">Manzilni tanlang</div>
+    <div id="tariffs" class="tariffs"></div>
+    <button id="goBtn" class="btn primary" disabled>Yandex Go orqali taksi chaqirish</button>
+    <div class="row">
+      <select id="payMethod">
+        <option value="cash">Naqd pul</option>
+        <option value="card">Karta</option>
+      </select>
+      <button id="orderBtn" class="btn ghost grow" disabled>Demo buyurtma</button>
+    </div>
+    <p class="muted small">Yandex Go tugmasi haqiqiy taksi chaqiradi: manzillar Yandex Go ilovasida tayyor ochiladi va yakuniy narxni o'sha yerda ko'rasiz.</p>
+  </section>
+
+  <!-- QIDIRUV -->
+  <section id="view-search" class="view" hidden>
+    <div class="center">
+      <div class="spinner"></div>
+      <h3>Haydovchi qidirilmoqda…</h3>
+      <p class="muted">Yaqin atrofdagi eng yaxshi haydovchi topilmoqda</p>
+      <button class="btn ghost" data-act="cancel">Bekor qilish</button>
+    </div>
+  </section>
+
+  <!-- SAFAR -->
+  <section id="view-ride" class="view" hidden>
+    <div id="rideStatus" class="status">Haydovchi yo'lda</div>
+    <div class="driver">
+      <div class="avatar" id="drvAvatar">A</div>
+      <div class="grow">
+        <b id="drvName"></b>
+        <div class="muted small" id="drvCar"></div>
+      </div>
+      <div class="plate" id="drvPlate"></div>
+    </div>
+    <div class="row between">
+      <span class="muted">Reyting</span><b id="drvRating"></b>
+    </div>
+    <div class="row between">
+      <span class="muted">Narx</span><b id="ridePrice"></b>
+    </div>
+    <div class="row between">
+      <span class="muted">To'lov</span><b id="ridePay"></b>
+    </div>
+    <button id="cancelRide" class="btn ghost" data-act="cancel">Bekor qilish</button>
+  </section>
+
+  <!-- YAKUN -->
+  <section id="view-done" class="view" hidden>
+    <div class="center">
+      <div class="check">&#10003;</div>
+      <h3>Manzilga yetib keldingiz</h3>
+      <div class="big" id="donePrice"></div>
+      <p class="muted" id="donePay"></p>
+      <div id="stars" class="stars"></div>
+      <button id="closeDone" class="btn primary">Tayyor</button>
+    </div>
+  </section>
+
+  <!-- TARIX -->
+  <section id="view-history" class="view" hidden>
+    <h3>Buyurtmalar tarixi</h3>
+    <div id="historyList"></div>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="view-profile" class="view" hidden>
+    <h3>Profil</h3>
+    <label class="lbl">Ism</label>
+    <input id="profName" maxlength="30">
+    <label class="lbl">Telefon</label>
+    <input id="profPhone" inputmode="tel" maxlength="20">
+    <button id="saveProfile" class="btn primary">Saqlash</button>
+    <button id="clearHistory" class="btn ghost">Tarixni tozalash</button>
+    <p class="muted small note">Eslatma: bu versiyada haydovchilar va to'lov simulyatsiya qilingan. Haqiqiy haydovchilar bilan ishlash uchun server (backend) ulash kerak.</p>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-tab="order" class="active"><span>&#128661;</span>Buyurtma</button>
+  <button data-tab="history"><span>&#128339;</span>Tarix</button>
+  <button data-tab="profile"><span>&#128100;</span>Profil</button>
+</nav>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
